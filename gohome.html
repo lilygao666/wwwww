@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工人日报休息保障系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen">
+    <div id="root" class="w-full max-w-[400px]"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function App() {
+            const [selectedOption, setSelectedOption] = useState(0);
+            const [showQR, setShowQR] = useState(false);
+
+            const options = [
+                { id: 0, title: '轻度沟通 (2小时)', price: '299' },
+                { id: 1, title: '深度探讨 (4小时)', price: '599' },
+                { id: 2, title: '通宵搬砖 (至凌晨)', price: '1099', tag: '严重违规' }
+            ];
+
+            return (
+                <div className="bg-white shadow-2xl rounded-3xl overflow-hidden relative border border-slate-200 mx-4">
+                    <div className="bg-blue-600 text-white text-xs py-2 text-center">工人日报提醒：切实保障劳动者休息休假权利</div>
+                    <div className="p-6 flex flex-col items-center">
+                        <div className="text-blue-600 font-bold text-4xl mb-4">⏰</div>
+                        <h1 className="text-2xl font-bold text-slate-900 mb-2">对方已下班</h1>
+                        <p className="text-center text-sm text-slate-500 mb-8">根据《劳动法》及工会相关规定<br/>非工作时间沟通属隐性加班，需预先支付补偿金</p>
+                        
+                        <div className="w-full space-y-3 mb-8">
+                            {options.map((opt) => (
+                                <div key={opt.id} onClick={() => setSelectedOption(opt.id)} className={`p-4 rounded-xl border-2 cursor-pointer transition-colors ${selectedOption === opt.id ? 'border-blue-600 bg-blue-50' : 'border-slate-100'}`}>
+                                    <div className="flex justify-between items-center">
+                                        <span className="font-bold">{opt.title} {opt.tag && <span className="bg-red-100 text-red-600 text-[10px] px-1">严重违规</span>}</span>
+                                        <span className="font-bold text-blue-600">￥{opt.price}</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <button onClick={() => setShowQR(true)} className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-600/30">
+                            立即支付加班费并发送消息
+                        </button>
+                    </div>
+
+                    {/* 收款码遮罩层 */}
+                    {showQR && (
+                        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-6" onClick={() => setShowQR(false)}>
+                            <div className="bg-white p-6 rounded-2xl w-full max-w-[300px] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+                                <h3 className="font-bold text-lg mb-4">请扫码支付加班费</h3>
+                                {/* 此处替换为你自己的收款码图片链接 */}
+                                <img src="https://via.placeholder.com/250" alt="收款二维码" className="w-64 h-64 bg-slate-200 mb-4 rounded-lg" />
+                                <p className="text-xs text-slate-400">长按识别二维码或保存图片</p>
+                                <button onClick={() => setShowQR(false)} className="mt-4 text-blue-600 font-medium">关闭</button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
